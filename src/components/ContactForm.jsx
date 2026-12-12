@@ -21,7 +21,7 @@ export default function ContactForm() {
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(SERVICE_OPTIONS[0]);
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState(""); // honeypot — stays empty for real people
+  const [website, setWebsite] = useState(""); // honeypot: stays empty for real people
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
 
   async function handleSubmit(event) {
@@ -153,7 +153,7 @@ export default function ContactForm() {
         type="submit"
         disabled={status === "submitting"}
       >
-        {status === "submitting" ? "שולח…" : "בואו נדבר"}
+        {status === "submitting" ? "שולח..." : "בואו נדבר"}
       </button>
       {appCheckSiteKey && (
         // Required by reCAPTCHA's terms because the floating badge is hidden (it overlapped the WhatsApp button).
