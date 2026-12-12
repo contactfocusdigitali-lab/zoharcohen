@@ -49,7 +49,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: hidden would break the sticky header */
 }
 .wrap {
   max-width: 74rem;
@@ -90,6 +90,20 @@ header.site-header {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+/* over the hero photo: transparent, white logo + links (the icon and text use these variables) */
+header.site-header.is-over-hero {
+  --blue-deep: #ffffff;
+  --blue: #ffd166;
+  --ink-muted: rgba(255, 255, 255, 0.9);
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+header.site-header.is-over-hero .brand-text,
+header.site-header.is-over-hero .nav-links a {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
 .header-row {
   display: flex;
@@ -623,8 +637,9 @@ section {
 /* ---------- hero: before / after closet (zohar-hero-spec.md) ---------- */
 .hero-ba {
   position: relative;
-  height: calc(100svh - 75px); /* full screen under the sticky header */
-  min-height: 600px;
+  height: 100svh; /* full screen; the sticky header floats over the top of it */
+  min-height: 640px;
+  margin-top: calc(-1 * var(--header-h, 75px));
   overflow: hidden;
   padding: 0;
   color: #fff;
@@ -652,8 +667,8 @@ section {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(270deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.26) 32%, rgba(0, 0, 0, 0) 58%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 18%);
+  background: linear-gradient(270deg, rgba(10, 33, 69, 0.62) 0%, rgba(10, 33, 69, 0.32) 34%, rgba(10, 33, 69, 0) 60%),
+    linear-gradient(180deg, rgba(10, 33, 69, 0.72) 0%, rgba(10, 33, 69, 0.3) 12%, rgba(10, 33, 69, 0) 26%);
 }
 .ba-divider {
   position: absolute;
@@ -704,7 +719,7 @@ section {
 /* labels at the top: the WhatsApp / accessibility buttons float at the bottom corners */
 .ba-label {
   position: absolute;
-  top: 24px;
+  top: calc(var(--header-h, 75px) + 16px);
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -789,6 +804,7 @@ section {
   width: 100%;
   display: flex;
   align-items: center;
+  padding-top: var(--header-h, 75px);
   padding-bottom: 64px;
 }
 .hero-ba-text {
@@ -837,33 +853,6 @@ section {
   gap: 12px;
   padding-top: 0.25rem;
 }
-.hero-ba-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 0 28px;
-  border-radius: 999px;
-  font: 600 1rem "Rubik", sans-serif;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-.hero-ba-btn:hover {
-  transform: translateY(-2px);
-}
-.hero-ba-btn-primary {
-  background: #fff;
-  color: var(--blue-deep);
-  border: 0;
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.5);
-}
-.hero-ba-btn-ghost {
-  background: rgba(15, 45, 91, 0.35);
-  color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-}
 .hero-ba-hint {
   margin: 0;
   font-size: 0.875rem;
@@ -874,8 +863,8 @@ section {
 @media (max-width: 720px) {
   /* text sits at the bottom over a darker gradient; labels move up (WhatsApp/a11y buttons are at the bottom) */
   .ba-scrim {
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0) 75%),
-      linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 16%);
+    background: linear-gradient(0deg, rgba(10, 33, 69, 0.82) 0%, rgba(10, 33, 69, 0.5) 45%, rgba(10, 33, 69, 0) 75%),
+      linear-gradient(180deg, rgba(10, 33, 69, 0.6) 0%, rgba(10, 33, 69, 0) 22%);
   }
   .hero-ba-body {
     align-items: flex-end;
@@ -890,10 +879,9 @@ section {
   .hero-ba-actions {
     flex-wrap: nowrap;
   }
-  .hero-ba-btn {
+  .hero-ba-actions .btn {
     flex: 1 1 auto;
-    min-height: 50px;
-    padding: 0 14px;
+    padding-inline: 0.9rem;
     font-size: 0.9375rem;
   }
   .hero-ba-hint {
@@ -905,7 +893,7 @@ section {
     height: 56px;
   }
   .ba-label {
-    top: 16px;
+    top: calc(var(--header-h, 75px) + 12px);
   }
   .ba-label-before {
     right: 16px;
