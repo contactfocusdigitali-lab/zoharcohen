@@ -2,6 +2,7 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import ParentStory from "./components/ParentStory.jsx";
 import Services from "./components/Services.jsx";
+import BeforeAfter from "./components/BeforeAfter.jsx";
 import HowItWorks from "./components/HowItWorks.jsx";
 import TrustBand from "./components/TrustBand.jsx";
 import ContactSection from "./components/ContactSection.jsx";
@@ -22,6 +23,7 @@ function Home() {
       <Hero />
       <ParentStory />
       <Services />
+      <BeforeAfter />
       <HowItWorks />
       <TrustBand />
       <ContactSection />

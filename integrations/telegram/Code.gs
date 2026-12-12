@@ -22,6 +22,7 @@ const SECTION_LABELS = {
   hero: "פתיח",
   morning: "אותו בוקר",
   services: "שירותים",
+  closet: "לפני ואחרי (ארון)",
   how: "איך זה עובד",
   trust: "בטיחות וילדים",
   contact: "טופס יצירת קשר",

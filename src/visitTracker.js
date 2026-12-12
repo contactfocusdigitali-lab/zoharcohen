@@ -17,6 +17,7 @@ const SECTIONS = [
   ["hero", ".hero"],
   ["morning", ".morning"],
   ["services", "#services"],
+  ["closet", "#before-after"],
   ["how", "#how"],
   ["trust", ".trust-band"],
   ["contact", "#contact"],
