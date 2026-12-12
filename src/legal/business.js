@@ -7,5 +7,5 @@ export const BUSINESS = {
   whatsappHref: "https://wa.me/972546234513",
   email: "contact.focusdigitali@gmail.com",
   accessibilityCoordinator: "יובל כהן",
-  lastUpdated: "14 בנובמבר 2026",
+  lastUpdated: "12 בדצמבר 2026",
 };
