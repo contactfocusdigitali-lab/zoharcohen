@@ -1125,27 +1125,6 @@ section {
 }
 
 /* ---------- final CTA / lead form ---------- */
-.final-cta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-@media (max-width: 780px) {
-  .final-cta {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-}
-.final-cta h2 {
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-}
-.final-cta .sub {
-  color: var(--ink-muted);
-  font-size: 1.0625rem;
-  margin-top: 0.75rem;
-  max-width: 30rem;
-}
 .lead-form {
   background: var(--surface);
   border: 3px solid var(--clay-border);
@@ -1192,6 +1171,87 @@ section {
   font-size: 0.75rem;
   color: var(--ink-muted);
   text-align: center;
+}
+
+/* ---------- lead form strip under the hero: fields in one row ---------- */
+.lead-strip {
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.lead-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.lead-strip-head h2 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+.lead-strip-head .sub {
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+@media (max-width: 899px) {
+  /* mobile / tablet: name + phone side by side, everything else full width */
+  .lead-strip .lead-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 1.1rem;
+  }
+  .lead-strip .field,
+  .lead-strip .field input,
+  .lead-strip .field select {
+    min-width: 0;
+    width: 100%;
+  }
+  .lead-strip .lead-form > * {
+    grid-column: 1 / -1;
+  }
+  .lead-strip .lead-form > .field:nth-of-type(1),
+  .lead-strip .lead-form > .field:nth-of-type(2) {
+    grid-column: auto;
+  }
+  .lead-strip .field input,
+  .lead-strip .field select {
+    padding: 0.65rem 0.8rem;
+  }
+  .lead-strip .consent-check {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+}
+@media (min-width: 900px) {
+  .lead-strip .lead-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 0.9rem 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  .lead-strip .lead-form > * {
+    grid-column: 1 / -1; /* consent, status messages and notes span the full width */
+  }
+  .lead-strip .lead-form > .field {
+    grid-column: auto;
+    grid-row: 1;
+  }
+  .lead-strip .lead-form > button[type="submit"] {
+    grid-column: 4;
+    grid-row: 1;
+    width: auto;
+    margin-top: 0;
+    padding-block: 0.8rem;
+    white-space: nowrap;
+  }
+  .lead-strip .consent-check {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
 }
 
 /* ---------- duty-to-inform notice + explicit consent ---------- */
