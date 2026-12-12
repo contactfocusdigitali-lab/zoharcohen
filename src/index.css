@@ -792,6 +792,230 @@ section {
   }
 }
 
+/* ---------- before / after closet slider ---------- */
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 440px);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.ba-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.ba-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ba-copy h2 {
+  font-family: "Secular One", "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  line-height: 1.15;
+}
+.ba-highlight {
+  color: var(--blue-deep);
+  text-decoration: underline wavy var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+.ba-lead {
+  color: var(--ink-muted);
+  font-size: 1.0625rem;
+  max-width: 32rem;
+}
+.ba-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.ba-hint {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.ba-stage {
+  --p: 0;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-clay);
+  border: 3px solid var(--clay-border);
+  box-shadow: var(--clay-shadow);
+  overflow: hidden;
+  background: #1a1a1a;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  display: block;
+}
+.ba-img-after {
+  clip-path: inset(0 calc((100 - var(--p)) * 1%) 0 0);
+}
+.ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--p) * 1%);
+  width: 3px;
+  background: #fff;
+  transform: translateX(-50%);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+.ba-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 2;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.ba-knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p) * 1%);
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--blue-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+.ba-range:focus-visible ~ .ba-knob {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.ba-label {
+  position: absolute;
+  bottom: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.ba-label-before {
+  right: 1rem;
+  background: var(--mess-tint);
+  color: var(--mess);
+}
+.ba-label-after {
+  left: 1rem;
+  background: var(--blue-tint);
+  color: var(--blue-deep);
+}
+.ba-stage.hide-before .ba-label-before,
+.ba-stage.hide-after .ba-label-after {
+  opacity: 0;
+}
+.ba-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: none;
+}
+.ba-stage.is-sparkling .ba-sparkles {
+  display: block;
+}
+.ba-sparkles svg {
+  position: absolute;
+  animation: ba-pop 0.6s ease-out both;
+}
+@keyframes ba-pop {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ba-knob.is-hinting {
+    animation: ba-hint 1.6s ease-in-out infinite;
+  }
+  @keyframes ba-hint {
+    0%,
+    100% {
+      transform: translate(-50%, -50%);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  }
+}
+@media (max-width: 860px) {
+  .ba-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .ba-stage {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  /* the floating WhatsApp / accessibility buttons sit at the bottom corners */
+  .ba-label {
+    bottom: auto;
+    top: 0.75rem;
+  }
+  .ba-actions {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .ba-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 0.9rem;
+    font-size: 0.9375rem;
+  }
+  .ba-hint {
+    display: none;
+  }
+}
+
 /* ---------- how it works ---------- */
 .how-row {
   display: grid;
