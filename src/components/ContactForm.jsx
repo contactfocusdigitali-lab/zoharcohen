@@ -41,6 +41,7 @@ export default function ContactForm() {
     };
     try {
       await addDoc(collection(db, "leads"), { ...lead, createdAt: serverTimestamp() });
+      window.dispatchEvent(new Event("zohar:lead")); // visit tracker: "left details" (no form data)
       setStatus("success");
       setName("");
       setPhone("");

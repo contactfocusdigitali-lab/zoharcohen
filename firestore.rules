@@ -36,6 +36,60 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    // ---------- anonymous visit records (src/visitTracker.js) ----------
+    // Read only by the owner's Apps Script (integrations/telegram/Code.gs), which
+    // posts one Telegram summary per visit. No personal data is stored.
+    function sectionKeys() {
+      return ['none', 'hero', 'morning', 'services', 'how', 'trust', 'contact', 'footer'];
+    }
+    function actionKeys() {
+      return ['cta', 'whatsapp', 'phone', 'form_start', 'lead'];
+    }
+    function visitFields() {
+      return ['v', 'startedAt', 'lastSeenAt', 'device', 'source', 'page', 'durationSec',
+              'maxScroll', 'furthest', 'last', 'dwell', 'actions'];
+    }
+    function validSeconds(n) {
+      return n is int && n >= 0 && n <= 14400;
+    }
+    function validDwell(m) {
+      return m is map
+        && m.keys().hasOnly(sectionKeys())
+        && validSeconds(m.get('none', 0)) && validSeconds(m.get('hero', 0))
+        && validSeconds(m.get('morning', 0)) && validSeconds(m.get('services', 0))
+        && validSeconds(m.get('how', 0)) && validSeconds(m.get('trust', 0))
+        && validSeconds(m.get('contact', 0)) && validSeconds(m.get('footer', 0));
+    }
+    function isValidVisit(d) {
+      return d.keys().hasOnly(visitFields())
+        && d.keys().hasAll(visitFields())
+        && d.v == 1
+        && d.lastSeenAt == request.time
+        && d.device in ['mobile', 'tablet', 'desktop']
+        && d.source is string && d.source.size() > 0 && d.source.size() <= 80
+        && d.page is string && d.page.size() > 0 && d.page.size() <= 60
+        && validSeconds(d.durationSec)
+        && d.maxScroll is int && d.maxScroll >= 0 && d.maxScroll <= 100
+        && d.furthest in sectionKeys()
+        && d.last in sectionKeys()
+        && validDwell(d.dwell)
+        && d.actions is list && d.actions.size() <= 5 && d.actions.hasOnly(actionKeys());
+    }
+
+    match /visits/{visitId} {
+      allow create: if visitId.matches('^[a-f0-9]{20}$')
+        && isValidVisit(request.resource.data)
+        && request.resource.data.startedAt == request.time;
+      // Updates may only move the visit forward; who/where/when it started is fixed.
+      allow update: if isValidVisit(request.resource.data)
+        && request.resource.data.startedAt == resource.data.startedAt
+        && request.resource.data.device == resource.data.device
+        && request.resource.data.source == resource.data.source
+        && request.resource.data.page == resource.data.page
+        && request.resource.data.durationSec >= resource.data.durationSec;
+      allow read, delete: if false;
+    }
+
     // Everything else (including any future collection) is closed by default.
     match /{document=**} {
       allow read, write: if false;
