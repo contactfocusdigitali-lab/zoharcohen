@@ -177,7 +177,7 @@ nav.primary-nav a.btn-primary:hover {
   text-decoration: none;
   transition: background 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-/* Primary CTA: vivid blue (white text 6.7:1, vs page bg 6.4:1) — distinct from navy headings */
+/* Primary CTA: vivid blue (white text 6.7:1, vs page bg 6.4:1), distinct from navy headings */
 .btn-primary {
   background: var(--cta);
   color: #ffffff;
@@ -216,10 +216,6 @@ nav.primary-nav a.btn-primary:hover {
 .btn-small {
   padding: 0.6rem 1.35rem;
   font-size: 0.9375rem;
-}
-.btn-spark::before {
-  content: "✦";
-  color: var(--accent);
 }
 
 /* ---------- shared ---------- */
@@ -563,10 +559,6 @@ section {
   border: 1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent);
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
-}
-.badge::before {
-  content: "✦";
-  font-size: 0.7rem;
 }
 
 /* ---------- service photos ---------- */

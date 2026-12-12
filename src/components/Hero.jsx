@@ -146,9 +146,6 @@ export default function Hero() {
         </span>
         <span className="ba-label ba-label-after" dir="rtl">
           אחרי
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-            <path d={SPARK} fill="#e0a92c" />
-          </svg>
         </span>
       </div>
 
@@ -156,9 +153,6 @@ export default function Hero() {
         <div className="wrap hero-ba-body">
           <div className="hero-ba-text">
             <span className="hero-ba-eyebrow">
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <path d={SPARK} fill="currentColor" />
-              </svg>
               סידור ארונות
             </span>
             <h1>
@@ -167,7 +161,7 @@ export default function Hero() {
               <span>תכף הוא ייראה ככה.</span>
             </h1>
             <p className="hero-ba-lead">
-              אני מגיעה אלייך הביתה, ממיינת, מקפלת ומסדרת את הארון כך שכל דבר נמצא במקום — והבוקר
+              אני מגיעה אלייך הביתה, ממיינת, מקפלת ומסדרת את הארון כך שכל דבר נמצא במקום, והבוקר
               מתחיל בלי לחפש חולצה מתחת לערימה.
             </p>
             <div className="hero-ba-actions">
