@@ -659,8 +659,9 @@ section {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(270deg, rgba(10, 33, 69, 0.62) 0%, rgba(10, 33, 69, 0.32) 34%, rgba(10, 33, 69, 0) 60%),
-    linear-gradient(180deg, rgba(10, 33, 69, 0.72) 0%, rgba(10, 33, 69, 0.3) 12%, rgba(10, 33, 69, 0) 26%);
+  /* dark fade from the right (text side) + a light touch at the top for the header */
+  background: linear-gradient(270deg, rgba(8, 12, 20, 0.78) 0%, rgba(8, 12, 20, 0.55) 28%, rgba(8, 12, 20, 0.2) 48%, rgba(8, 12, 20, 0) 64%),
+    linear-gradient(180deg, rgba(8, 12, 20, 0.38) 0%, rgba(8, 12, 20, 0) 15%);
 }
 .ba-divider {
   position: absolute;
@@ -855,8 +856,9 @@ section {
 @media (max-width: 720px) {
   /* text sits at the bottom over a darker gradient; labels move up (WhatsApp/a11y buttons are at the bottom) */
   .ba-scrim {
-    background: linear-gradient(0deg, rgba(10, 33, 69, 0.82) 0%, rgba(10, 33, 69, 0.5) 45%, rgba(10, 33, 69, 0) 75%),
-      linear-gradient(180deg, rgba(10, 33, 69, 0.6) 0%, rgba(10, 33, 69, 0) 22%);
+    background: linear-gradient(0deg, rgba(8, 12, 20, 0.85) 0%, rgba(8, 12, 20, 0.55) 45%, rgba(8, 12, 20, 0) 75%),
+      linear-gradient(270deg, rgba(8, 12, 20, 0.35) 0%, rgba(8, 12, 20, 0) 60%),
+      linear-gradient(180deg, rgba(8, 12, 20, 0.38) 0%, rgba(8, 12, 20, 0) 15%);
   }
   .hero-ba-body {
     align-items: flex-end;
