@@ -14,10 +14,9 @@ import { db } from "./firebase.js";
 
 // Keys must match sectionKeys() in firestore.rules and SECTION_LABELS in Code.gs.
 const SECTIONS = [
-  ["hero", ".hero"],
+  ["hero", ".hero-ba"],
   ["morning", ".morning"],
   ["services", "#services"],
-  ["closet", "#before-after"],
   ["how", "#how"],
   ["trust", ".trust-band"],
   ["contact", "#contact"],
