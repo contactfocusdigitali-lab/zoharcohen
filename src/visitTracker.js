@@ -20,6 +20,7 @@ const SECTIONS = [
   ["services", "#services"],
   ["how", "#how"],
   ["trust", ".trust-band"],
+  ["reviews", "#reviews"],
   ["footer", "footer"],
 ];
 const SECTION_ORDER = ["none", ...SECTIONS.map(([key]) => key)];

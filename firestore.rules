@@ -40,7 +40,7 @@ service cloud.firestore {
     // Read only by the owner's Apps Script (integrations/telegram/Code.gs), which
     // posts one Telegram summary per visit. No personal data is stored.
     function sectionKeys() {
-      return ['none', 'hero', 'morning', 'services', 'how', 'trust', 'contact', 'footer'];
+      return ['none', 'hero', 'morning', 'services', 'how', 'trust', 'reviews', 'contact', 'footer'];
     }
     function actionKeys() {
       return ['cta', 'whatsapp', 'phone', 'form_start', 'lead'];
@@ -58,7 +58,8 @@ service cloud.firestore {
         && validSeconds(m.get('none', 0)) && validSeconds(m.get('hero', 0))
         && validSeconds(m.get('morning', 0)) && validSeconds(m.get('services', 0))
         && validSeconds(m.get('how', 0)) && validSeconds(m.get('trust', 0))
-        && validSeconds(m.get('contact', 0)) && validSeconds(m.get('footer', 0));
+        && validSeconds(m.get('contact', 0)) && validSeconds(m.get('footer', 0))
+        && validSeconds(m.get('reviews', 0));
     }
     function isValidVisit(d) {
       return d.keys().hasOnly(visitFields())
