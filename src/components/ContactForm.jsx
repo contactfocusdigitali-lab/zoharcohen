@@ -63,7 +63,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="lead-form" onSubmit={handleSubmit}>
+    <form className="lead-form" onSubmit={handleSubmit} data-clarity-mask="true">
       <div className="field">
         <label htmlFor="name">שם מלא</label>
         <input
