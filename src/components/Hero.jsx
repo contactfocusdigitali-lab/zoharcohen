@@ -171,11 +171,11 @@ export default function Hero() {
               מתחיל בלי לחפש חולצה מתחת לערימה.
             </p>
             <div className="hero-ba-actions">
-              <a className="hero-ba-btn hero-ba-btn-primary" href="#contact">
+              <a className="btn btn-primary btn-spark" href="#contact">
                 לתיאום סידור ארון
               </a>
               <button
-                className="hero-ba-btn hero-ba-btn-ghost"
+                className="btn btn-secondary"
                 type="button"
                 onClick={() => playRef.current()}
               >
