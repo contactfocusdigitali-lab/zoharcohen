@@ -24,6 +24,7 @@ const SECTION_LABELS = {
   services: "שירותים",
   how: "איך זה עובד",
   trust: "בטיחות וילדים",
+  reviews: "ביקורות",
   contact: "טופס יצירת קשר",
   footer: "תחתית הדף",
 };
