@@ -15,11 +15,11 @@ import { db } from "./firebase.js";
 // Keys must match sectionKeys() in firestore.rules and SECTION_LABELS in Code.gs.
 const SECTIONS = [
   ["hero", ".hero-ba"],
+  ["contact", "#contact"],
   ["morning", ".morning"],
   ["services", "#services"],
   ["how", "#how"],
   ["trust", ".trust-band"],
-  ["contact", "#contact"],
   ["footer", "footer"],
 ];
 const SECTION_ORDER = ["none", ...SECTIONS.map(([key]) => key)];

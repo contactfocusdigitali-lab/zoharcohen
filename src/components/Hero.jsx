@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
-import before480 from "@pictures/web/closet-before-480.webp";
-import before831 from "@pictures/web/closet-before-831.webp";
-import after480 from "@pictures/web/closet-after-480.webp";
-import after831 from "@pictures/web/closet-after-831.webp";
+import before960 from "@pictures/web/closet-before-960.webp";
+import before1600 from "@pictures/web/closet-before-1600.webp";
+import after960 from "@pictures/web/closet-after-960.webp";
+import after1600 from "@pictures/web/closet-after-1600.webp";
 
 // Hero: "from mess to order" (zohar-hero-spec.md).
 // Full-bleed before/after photo with a draggable divider. p = % from the LEFT where the
@@ -89,8 +89,8 @@ export default function Hero() {
       <div className="ba-stage" ref={stageRef} dir="ltr">
         <img
           className="ba-img"
-          src={before831}
-          srcSet={`${before480} 480w, ${before831} 831w`}
+          src={before1600}
+          srcSet={`${before960} 960w, ${before1600} 1600w`}
           sizes="100vw"
           alt="ארון מבולגן לפני הסידור"
           fetchPriority="high"
@@ -98,8 +98,8 @@ export default function Hero() {
         />
         <img
           className="ba-img ba-img-after"
-          src={after831}
-          srcSet={`${after480} 480w, ${after831} 831w`}
+          src={after1600}
+          srcSet={`${after960} 960w, ${after1600} 1600w`}
           sizes="100vw"
           alt="אותו ארון אחרי הסידור"
           decoding="async"
@@ -146,9 +146,6 @@ export default function Hero() {
         </span>
         <span className="ba-label ba-label-after" dir="rtl">
           אחרי
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-            <path d={SPARK} fill="#e0a92c" />
-          </svg>
         </span>
       </div>
 
@@ -156,9 +153,6 @@ export default function Hero() {
         <div className="wrap hero-ba-body">
           <div className="hero-ba-text">
             <span className="hero-ba-eyebrow">
-              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                <path d={SPARK} fill="currentColor" />
-              </svg>
               סידור ארונות
             </span>
             <h1>
@@ -167,15 +161,15 @@ export default function Hero() {
               <span>תכף הוא ייראה ככה.</span>
             </h1>
             <p className="hero-ba-lead">
-              אני מגיעה אלייך הביתה, ממיינת, מקפלת ומסדרת את הארון כך שכל דבר נמצא במקום — והבוקר
+              אני מגיעה אלייך הביתה, ממיינת, מקפלת ומסדרת את הארון כך שכל דבר נמצא במקום, והבוקר
               מתחיל בלי לחפש חולצה מתחת לערימה.
             </p>
             <div className="hero-ba-actions">
-              <a className="hero-ba-btn hero-ba-btn-primary" href="#contact">
+              <a className="btn btn-primary btn-spark" href="#contact">
                 לתיאום סידור ארון
               </a>
               <button
-                className="hero-ba-btn hero-ba-btn-ghost"
+                className="btn btn-secondary"
                 type="button"
                 onClick={() => playRef.current()}
               >
