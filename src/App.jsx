@@ -20,11 +20,11 @@ function Home() {
   return (
     <>
       <Hero />
+      <ContactSection />
       <ParentStory />
       <Services />
       <HowItWorks />
       <TrustBand />
-      <ContactSection />
     </>
   );
 }

@@ -22,7 +22,7 @@ export default function ContactDetails({ contactName }) {
       </li>
       {BUSINESS.email && (
         <li>
-          <strong>דוא״ל:</strong>{" "}
+          <strong>מייל:</strong>{" "}
           <a href={`mailto:${BUSINESS.email}`} dir="ltr">
             {BUSINESS.email}
           </a>
