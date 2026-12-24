@@ -1,97 +1,189 @@
-import { CheckIcon } from "./icons.jsx";
+import { useEffect, useRef } from "react";
+import before480 from "@pictures/web/closet-before-480.webp";
+import before831 from "@pictures/web/closet-before-831.webp";
+import after480 from "@pictures/web/closet-after-480.webp";
+import after831 from "@pictures/web/closet-after-831.webp";
+
+// Hero: "from mess to order" (zohar-hero-spec.md).
+// Full-bleed before/after photo with a draggable divider. p = % from the LEFT where the
+// divider sits: organized photo on the left, mess on the right. The timeline runs on load
+// and rests at REST; dragging stops it; "צפו בקסם שוב" replays it.
+const REST = 40;
+const SPARK = "M8 0 9.8 6.2 16 8 9.8 9.8 8 16 6.2 9.8 0 8 6.2 6.2Z";
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 
 export default function Hero() {
+  const stageRef = useRef(null);
+  const rangeRef = useRef(null);
+  const knobRef = useRef(null);
+  const playRef = useRef(() => {});
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    const range = rangeRef.current;
+    const knob = knobRef.current;
+    let raf = 0;
+
+    function setP(p) {
+      stage.style.setProperty("--p", p);
+      range.value = p;
+      stage.classList.toggle("is-sparkling", p > 97);
+      stage.classList.toggle("hide-before", p > 94);
+      stage.classList.toggle("hide-after", p < 6);
+    }
+
+    function stop() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      knob.classList.remove("is-hinting");
+    }
+
+    function play() {
+      stop();
+      let start = null;
+      const step = (ts) => {
+        start ??= ts;
+        const t = (ts - start) / 1000;
+        let p;
+        if (t < 1.0) p = 0;
+        else if (t < 3.2) p = 100 * ease(seg(t, 1.0, 3.2));
+        else if (t < 4.2) p = 100;
+        else p = 100 - (100 - REST) * ease(seg(t, 4.2, 5.4));
+        setP(p);
+        if (t < 5.4) raf = requestAnimationFrame(step);
+        else {
+          raf = 0;
+          knob.classList.add("is-hinting");
+        }
+      };
+      setP(0);
+      raf = requestAnimationFrame(step);
+    }
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    playRef.current = reduced ? () => setP(REST) : play;
+
+    const onInput = () => {
+      stop();
+      setP(Number(range.value));
+    };
+    range.addEventListener("input", onInput);
+
+    if (reduced) {
+      setP(REST);
+      knob.classList.add("is-hinting");
+    } else {
+      play();
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      range.removeEventListener("input", onInput);
+    };
+  }, []);
+
   return (
-    <section className="hero">
-      <div className="wrap hero-grid">
-        <div className="hero-copy stagger">
-          <span className="eyebrow">זוהר לבית · עזרה אמיתית לבית עמוס</span>
-          <h1>
-            יש מי שדואג לבית, <span className="glow-word">גם כשאין לכם כוח.</span>
-          </h1>
-          <p className="sub">
-            קיפול כביסה וגיהוץ, סידורי ארונות, והסעות ילדים לבית הספר ולחוגים. צוות קבוע
-            שאפשר לסמוך עליו, כל שבוע.
-          </p>
-          <div className="cta-row">
-            <a href="#contact" className="btn btn-primary btn-spark">
-              בואו נדבר
-            </a>
-            <a href="#services" className="btn btn-secondary">
-              לשירותים שלנו
-            </a>
-          </div>
-          <span className="microcopy">
-            בלי התחייבות ארוכת טווח · חוזרים אליכם תוך יום עסקים
-          </span>
-          <div className="trust-strip">
-            <span>
-              <CheckIcon />
-              צוות קבוע, לא מתחלף
-            </span>
-            <span>
-              <CheckIcon />
-              גמישות לפי הצרכים שלכם
-            </span>
-            <span>
-              <CheckIcon />
-              ליווי אישי מהשיחה הראשונה
-            </span>
-          </div>
+    <section className="hero-ba" aria-label="לפני ואחרי סידור ארון">
+      <div className="ba-stage" ref={stageRef} dir="ltr">
+        <img
+          className="ba-img"
+          src={before831}
+          srcSet={`${before480} 480w, ${before831} 831w`}
+          sizes="100vw"
+          alt="ארון מבולגן לפני הסידור"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <img
+          className="ba-img ba-img-after"
+          src={after831}
+          srcSet={`${after480} 480w, ${after831} 831w`}
+          sizes="100vw"
+          alt="אותו ארון אחרי הסידור"
+          decoding="async"
+        />
+        <div className="ba-scrim" aria-hidden="true" />
+
+        <div className="ba-sparkles" aria-hidden="true">
+          <svg width="72" height="72" viewBox="0 0 16 16" style={{ top: "24%", left: "14%" }}>
+            <path d={SPARK} fill="#ffd166" />
+          </svg>
+          <svg width="40" height="40" viewBox="0 0 16 16" style={{ top: "58%", left: "34%", animationDelay: ".15s" }}>
+            <path d={SPARK} fill="#fff" />
+          </svg>
+          <svg width="52" height="52" viewBox="0 0 16 16" style={{ bottom: "16%", left: "8%", animationDelay: ".3s" }}>
+            <path d={SPARK} fill="#ffd166" />
+          </svg>
         </div>
-        <div className="hero-art">
-          <svg className="laundry-illo" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-            <ellipse cx="160" cy="285" rx="120" ry="16" fill="var(--surface-2)" opacity="0.6" />
-            <rect x="60" y="150" width="200" height="40" rx="20" fill="var(--blue-tint)" opacity="0.7" transform="rotate(-2 160 170)" />
-            <rect x="75" y="192" width="170" height="32" rx="16" fill="var(--surface)" stroke="var(--border)" transform="rotate(1.5 160 208)" />
 
+        <div className="ba-divider" aria-hidden="true" />
+        <input
+          ref={rangeRef}
+          className="ba-range"
+          type="range"
+          min="0"
+          max="100"
+          step="0.5"
+          defaultValue="0"
+          aria-label="גררו כדי לראות את הארון לפני ואחרי הסידור"
+        />
+        <div className="ba-knob" ref={knobRef} aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
             <path
-              d="M50,235 C90,150 230,150 270,235"
-              stroke="var(--blue)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="1 11"
-              opacity="0.65"
-            />
-
-            <circle cx="60" cy="222" r="24" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
-            <g transform="translate(60,222)" aria-hidden="true">
-              <rect x="-14" y="-4" width="28" height="9" rx="4.5" fill="var(--blue)" opacity="0.9" />
-              <rect x="-11" y="7" width="22" height="8" rx="4" fill="var(--blue-tint)" />
-            </g>
-
-            <circle cx="160" cy="150" r="26" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
-            <g
-              transform="translate(160,150)"
-              stroke="var(--blue-deep)"
+              d="M9 7 4 12l5 5M15 7l5 5-5 5"
+              stroke="#0f2d5b"
               strokeWidth="2.4"
               strokeLinecap="round"
               strokeLinejoin="round"
-            >
-              <line x1="-12" y1="-11" x2="12" y2="-11" />
-              <path d="M0,-11 v4 M-9,4 L0,-7 L9,4" />
-              <line x1="-7" y1="9" x2="7" y2="9" />
-            </g>
-
-            <circle cx="260" cy="222" r="24" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
-            <g transform="translate(260,222)" aria-hidden="true">
-              <path d="M-9,-6 l4,-7 h10 l4,7" fill="var(--blue)" opacity="0.9" />
-              <rect x="-15" y="-6" width="30" height="12" rx="6" fill="var(--blue)" opacity="0.9" />
-              <circle cx="-8" cy="8" r="3.4" fill="var(--blue-deep)" />
-              <circle cx="8" cy="8" r="3.4" fill="var(--blue-deep)" />
-            </g>
-
-            <circle cx="160" cy="60" r="14" fill="var(--accent)" />
-            <g className="sun-ray" stroke="var(--blue)" strokeWidth="4" strokeLinecap="round">
-              <line x1="160" y1="24" x2="160" y2="34" />
-              <line x1="196" y1="60" x2="186" y2="60" />
-              <line x1="124" y1="60" x2="134" y2="60" />
-              <line x1="184.5" y1="35.5" x2="177.5" y2="42.5" />
-              <line x1="135.5" y1="84.5" x2="142.5" y2="77.5" />
-              <line x1="184.5" y1="84.5" x2="177.5" y2="77.5" />
-              <line x1="135.5" y1="35.5" x2="142.5" y2="42.5" />
-            </g>
+            />
           </svg>
+        </div>
+
+        <span className="ba-label ba-label-before" dir="rtl">
+          לפני
+        </span>
+        <span className="ba-label ba-label-after" dir="rtl">
+          אחרי
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <path d={SPARK} fill="#e0a92c" />
+          </svg>
+        </span>
+      </div>
+
+      <div className="hero-ba-content">
+        <div className="wrap hero-ba-body">
+          <div className="hero-ba-text">
+            <span className="hero-ba-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d={SPARK} fill="currentColor" />
+              </svg>
+              סידור ארונות
+            </span>
+            <h1>
+              את מכירה את הארון הזה?
+              <br />
+              <span>תכף הוא ייראה ככה.</span>
+            </h1>
+            <p className="hero-ba-lead">
+              אני מגיעה אלייך הביתה, ממיינת, מקפלת ומסדרת את הארון כך שכל דבר נמצא במקום — והבוקר
+              מתחיל בלי לחפש חולצה מתחת לערימה.
+            </p>
+            <div className="hero-ba-actions">
+              <a className="hero-ba-btn hero-ba-btn-primary" href="#contact">
+                לתיאום סידור ארון
+              </a>
+              <button
+                className="hero-ba-btn hero-ba-btn-ghost"
+                type="button"
+                onClick={() => playRef.current()}
+              >
+                צפו בקסם שוב
+              </button>
+            </div>
+            <p className="hero-ba-hint">גררו את הידית על התמונה כדי לעבור בין הבלגן לסדר</p>
+          </div>
         </div>
       </div>
     </section>

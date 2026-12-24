@@ -19,7 +19,7 @@ const CURSOR_KEY = "lastReportedSeenAt";
 
 const SECTION_LABELS = {
   none: "—",
-  hero: "פתיח",
+  hero: "פתיח (לפני ואחרי)",
   morning: "אותו בוקר",
   services: "שירותים",
   how: "איך זה עובד",
