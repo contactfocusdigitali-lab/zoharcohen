@@ -211,7 +211,7 @@ nav.primary-nav a.btn-primary:hover {
 /* ---------- hero ---------- */
 .hero {
   position: relative;
-  padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 4vw, 3.25rem) 0 clamp(1.5rem, 3vw, 2.5rem);
 }
 .hero::before {
   content: "";
@@ -259,7 +259,7 @@ nav.primary-nav a.btn-primary:hover {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.35rem;
+  gap: 1.1rem;
 }
 .eyebrow {
   font-size: 0.8125rem;
@@ -301,7 +301,7 @@ nav.primary-nav a.btn-primary:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1.4rem;
-  margin-top: 1.75rem;
+  margin-top: 0.5rem;
 }
 .trust-strip span {
   font-size: 0.875rem;
@@ -326,6 +326,9 @@ nav.primary-nav a.btn-primary:hover {
 @media (max-width: 900px) {
   .hero-art {
     margin-inline-start: 0;
+  }
+  .laundry-illo {
+    width: min(100%, 210px);
   }
 }
 .laundry-illo {
@@ -404,7 +407,7 @@ nav.primary-nav a.btn-primary:hover {
 
 /* ---------- section shell ---------- */
 section {
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  padding: clamp(2.25rem, 4.5vw, 3.75rem) 0;
 }
 .section-head {
   display: flex;
@@ -439,7 +442,7 @@ section {
 }
 .morning-head {
   text-align: center;
-  margin-bottom: 3.25rem;
+  margin-bottom: 2.25rem;
 }
 .morning-head h2 {
   font-family: "Secular One", "Rubik", sans-serif;
@@ -472,7 +475,7 @@ section {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   align-items: stretch;
-  min-height: 19rem;
+  min-height: 16rem;
   border-radius: 28px;
   border: 2px solid var(--panel-border);
   background: var(--panel-bg);
@@ -510,11 +513,11 @@ section {
 .morning-list {
   list-style: none;
   margin: 0;
-  padding: 3.25rem 1.75rem 2rem 0.5rem;
+  padding: 2.75rem 1.75rem 1.5rem 0.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.4rem;
+  gap: 1.1rem;
 }
 .morning-list li {
   display: flex;
@@ -564,7 +567,7 @@ section {
 .morning-cta {
   display: flex;
   justify-content: center;
-  margin-top: 3rem;
+  margin-top: 2rem;
 }
 .btn-large {
   font-size: clamp(1.05rem, 2vw, 1.3rem);
@@ -574,7 +577,7 @@ section {
 @media (max-width: 980px) {
   .morning-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.25rem;
     max-width: 40rem;
     margin-inline: auto;
   }
@@ -585,7 +588,7 @@ section {
   }
   .morning-photo {
     order: -1;
-    height: 13rem;
+    height: 10rem;
     border-radius: 26px 26px 0 0;
   }
   .morning-photo::after {
@@ -771,11 +774,14 @@ section {
   margin-top: -3.1rem;
 }
 @media (max-width: 900px) {
+  .service-media {
+    height: 9rem;
+  }
   .service-card.featured .service-media {
     margin: -1.75rem -1.75rem 0;
     flex: none;
     min-height: 0;
-    height: 13rem;
+    height: 11rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -841,15 +847,15 @@ section {
   margin-top: 0;
 }
 .step:nth-child(2) {
-  margin-top: 2.25rem;
+  margin-top: 1rem;
 }
 .step:nth-child(3) {
-  margin-top: 4.5rem;
+  margin-top: 2rem;
 }
 .step .num {
   font-family: "Secular One", "Rubik", sans-serif;
   font-weight: 400;
-  font-size: 4rem;
+  font-size: 3rem;
   line-height: 1;
   color: var(--clay-border);
   margin-bottom: 0.2rem;
@@ -870,7 +876,7 @@ section {
   font-size: 0.9375rem;
 }
 .step-media {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-clay);
   border: 3px solid var(--clay-border);
   box-shadow: var(--clay-shadow);
@@ -905,6 +911,7 @@ section {
   .step-media {
     margin-bottom: 0;
     border-radius: 18px;
+    aspect-ratio: 1 / 1;
   }
   .step .num {
     font-size: 2.6rem;
@@ -949,6 +956,7 @@ section {
 @media (max-width: 780px) {
   .trust-band .wrap {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 .trust-band h2 {
@@ -1003,6 +1011,7 @@ section {
 @media (max-width: 780px) {
   .final-cta {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
 }
 .final-cta h2 {
