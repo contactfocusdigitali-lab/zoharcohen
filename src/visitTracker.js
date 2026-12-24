@@ -160,7 +160,7 @@ export function startVisitTracking() {
       const link = event.target.closest?.("a");
       if (!link) return;
       const href = link.getAttribute("href") || "";
-      if (href === "#contact") addAction("cta", false);
+      if (link.hash === "#contact") addAction("cta", false);
       else if (href.includes("wa.me")) addAction("whatsapp", true);
       else if (href.startsWith("tel:")) addAction("phone", true);
     },
