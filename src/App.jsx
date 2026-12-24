@@ -4,6 +4,7 @@ import ParentStory from "./components/ParentStory.jsx";
 import Services from "./components/Services.jsx";
 import HowItWorks from "./components/HowItWorks.jsx";
 import TrustBand from "./components/TrustBand.jsx";
+import Testimonials from "./components/Testimonials.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppFab from "./components/WhatsAppFab.jsx";
@@ -25,6 +26,7 @@ function Home() {
       <Services />
       <HowItWorks />
       <TrustBand />
+      <Testimonials />
     </>
   );
 }
