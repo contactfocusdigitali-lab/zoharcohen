@@ -1,10 +1,12 @@
 // The form's services. Must match allowedServices() in firestore.rules.
+export const LAUNDRY_SERVICE = "קיפול כביסה וגיהוץ";
 export const CLOSET_SERVICE = "סידורי ארונות";
+export const RIDES_SERVICE = "הסעות לבית הספר ולחוגים";
 
 export const SERVICE_OPTIONS = [
-  "קיפול כביסה וגיהוץ",
+  LAUNDRY_SERVICE,
   CLOSET_SERVICE,
-  "הסעות לבית הספר ולחוגים",
+  RIDES_SERVICE,
   "עוד לא בטוחים",
 ];
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { CLOSET_SERVICE, preselectService } from "../serviceOptions.js";
+import { CLOSET_SERVICE, LAUNDRY_SERVICE, RIDES_SERVICE, preselectService } from "../serviceOptions.js";
 import before960 from "@pictures/web/closet-before-960.webp";
 import before1600 from "@pictures/web/closet-before-1600.webp";
 import after960 from "@pictures/web/closet-after-960.webp";
@@ -177,6 +177,16 @@ export default function Hero() {
                 צפו בקסם שוב
               </button>
             </div>
+            <p className="hero-ba-more">
+              גם{" "}
+              <a href="#contact" onClick={() => preselectService(LAUNDRY_SERVICE)}>
+                {LAUNDRY_SERVICE}
+              </a>
+              <span aria-hidden="true"> · </span>
+              <a href="#contact" onClick={() => preselectService(RIDES_SERVICE)}>
+                {RIDES_SERVICE}
+              </a>
+            </p>
             <p className="hero-ba-hint">גררו את הידית על התמונה כדי לעבור בין הבלגן לסדר</p>
           </div>
         </div>

@@ -21,12 +21,15 @@ export default function ContactForm() {
 
   const serviceRef = useRef(null);
 
-  // A service the visitor already chose is kept.
+  const pickedByHand = useRef(false);
+
+  // The last service button wins, but a service picked in the form itself is kept.
   useEffect(
     () =>
       onPreselectService((preselected) => {
+        if (pickedByHand.current) return;
         serviceRef.current?.setCustomValidity("");
-        setService((current) => current || preselected);
+        setService(preselected);
       }),
     []
   );
@@ -109,6 +112,7 @@ export default function ContactForm() {
           value={service}
           onChange={(event) => {
             event.target.setCustomValidity("");
+            pickedByHand.current = true;
             setService(event.target.value);
           }}
           onInvalid={(event) => event.target.setCustomValidity(SERVICE_REQUIRED_MESSAGE)}
