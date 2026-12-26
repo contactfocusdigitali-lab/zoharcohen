@@ -1,28 +1,35 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db, appCheckSiteKey } from "../firebase.js";
 import { BUSINESS } from "../legal/business.js";
-
-const SERVICE_OPTIONS = [
-  "קיפול כביסה וגיהוץ",
-  "סידורי ארונות",
-  "הסעות לבית הספר ולחוגים",
-  "עוד לא בטוחים",
-];
+import { SERVICE_OPTIONS, onPreselectService } from "../serviceOptions.js";
 
 // Bump when the notice / consent wording below changes, so each lead records
 // which version the person agreed to.
 const CONSENT_VERSION = "2026-11-14.4";
 
+const SERVICE_REQUIRED_MESSAGE = "כדי לשלוח את הטופס יש לבחור שירות";
 const CONSENT_REQUIRED_MESSAGE = "כדי לשלוח את הטופס יש לסמן את תיבת ההסכמה";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [service, setService] = useState(SERVICE_OPTIONS[0]);
+  const [service, setService] = useState(""); // empty until chosen, so no lead gets a service nobody picked
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot: stays empty for real people
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+
+  const serviceRef = useRef(null);
+
+  // A service the visitor already chose is kept.
+  useEffect(
+    () =>
+      onPreselectService((preselected) => {
+        serviceRef.current?.setCustomValidity("");
+        setService((current) => current || preselected);
+      }),
+    []
+  );
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -45,7 +52,7 @@ export default function ContactForm() {
       setStatus("success");
       setName("");
       setPhone("");
-      setService(SERVICE_OPTIONS[0]);
+      setService("");
       setConsent(false);
     } catch (error) {
       console.error("Failed to save lead", error);
@@ -96,7 +103,20 @@ export default function ContactForm() {
       </div>
       <div className="field">
         <label htmlFor="service">מה הכי מעניין אתכם?</label>
-        <select id="service" value={service} onChange={(event) => setService(event.target.value)}>
+        <select
+          id="service"
+          ref={serviceRef}
+          value={service}
+          onChange={(event) => {
+            event.target.setCustomValidity("");
+            setService(event.target.value);
+          }}
+          onInvalid={(event) => event.target.setCustomValidity(SERVICE_REQUIRED_MESSAGE)}
+          required
+        >
+          <option value="" disabled>
+            בחרו שירות
+          </option>
           {SERVICE_OPTIONS.map((option) => (
             <option key={option} value={option}>
               {option}

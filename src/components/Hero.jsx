@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { CLOSET_SERVICE, preselectService } from "../serviceOptions.js";
 import before960 from "@pictures/web/closet-before-960.webp";
 import before1600 from "@pictures/web/closet-before-1600.webp";
 import after960 from "@pictures/web/closet-after-960.webp";
@@ -165,7 +166,7 @@ export default function Hero() {
               מתחיל בלי לחפש חולצה מתחת לערימה.
             </p>
             <div className="hero-ba-actions">
-              <a className="btn btn-primary btn-spark" href="#contact">
+              <a className="btn btn-primary btn-spark" href="#contact" onClick={() => preselectService(CLOSET_SERVICE)}>
                 לתיאום סידור ארון
               </a>
               <button
