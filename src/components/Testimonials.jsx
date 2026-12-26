@@ -63,6 +63,12 @@ export default function Testimonials() {
             </figure>
           ))}
         </Reveal>
+        <div className="reviews-cta">
+          <h3>גם הבית שלכם יכול להיראות ככה</h3>
+          <a href="#contact" className="btn btn-primary btn-large">
+            בואו נדבר
+          </a>
+        </div>
       </div>
     </section>
   );
