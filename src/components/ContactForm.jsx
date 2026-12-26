@@ -6,7 +6,7 @@ import { SERVICE_OPTIONS, onPreselectService } from "../serviceOptions.js";
 
 // Bump when the notice / consent wording below changes, so each lead records
 // which version the person agreed to.
-const CONSENT_VERSION = "2026-11-14.4";
+const CONSENT_VERSION = "2026-12-26.1";
 
 const SERVICE_REQUIRED_MESSAGE = "כדי לשלוח את הטופס יש לבחור שירות";
 const CONSENT_REQUIRED_MESSAGE = "כדי לשלוח את הטופס יש לסמן את תיבת ההסכמה";
@@ -151,11 +151,9 @@ export default function ContactForm() {
           required
         />
         <span>
-          <strong>אני מסכים/ה באופן מפורש</strong> ש{BUSINESS.name} ({BUSINESS.owner}) תשמור את
-          הפרטים שמסרתי בשירותי ענן מאובטחים, ותשתמש בהם רק כדי לחזור אליי בנוגע
-          לשירות. אין חובה חוקית למסור אותם, אבל בלעדיהם לא ניתן לחזור אליי. הפרטים לא יועברו לאחרים,
-          ואני יכול/ה לעיין בהם, לתקן, למחוק ולבטל את ההסכמה בכל עת. פרטים ויצירת קשר ב
-          <a href="/privacy">מדיניות הפרטיות</a>.
+          <strong>אני מסכים/ה</strong> ש{BUSINESS.name} ({BUSINESS.owner}) תשמור את הפרטים שלי ותשתמש
+          בהם רק כדי לחזור אליי. אין חובה למסור אותם, אבל בלעדיהם לא נוכל לחזור אליך. פרטים וביטול
+          הסכמה ב<a href="/privacy">מדיניות הפרטיות</a>.
           <span className="required-mark" aria-hidden="true">
             {" "}
             *

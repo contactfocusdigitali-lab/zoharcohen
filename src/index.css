@@ -37,6 +37,10 @@ body,
   margin: 0;
   padding: 0;
 }
+/* Keeps section headings clear of the sticky header after a jump link. */
+html {
+  scroll-padding-top: 4.5rem;
+}
 body {
   background: var(--bg);
   color: var(--ink);
