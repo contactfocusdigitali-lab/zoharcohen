@@ -7,9 +7,9 @@
 // (firestore.rules, /visits) allow create/update only; nothing can be read back
 // from the browser.
 //
-// Production only. Open the site once with ?notrack=1 to stop tracking your own
-// browser (?track=1 turns it back on).
+// Production only. Skips your own browsers: see noTrack.js.
 import { afterLoad, loadFirebase } from "./afterLoad.js";
+import { noTrack } from "./noTrack.js";
 
 // Keys must match sectionKeys() in firestore.rules and SECTION_LABELS in Code.gs.
 const SECTIONS = [
@@ -24,19 +24,6 @@ const SECTIONS = [
 const SECTION_ORDER = ["none", ...SECTIONS.map(([key]) => key)];
 const HEARTBEAT_SECONDS = 15;
 const MAX_SECONDS = 4 * 60 * 60; // must match firestore.rules
-const NO_TRACK_KEY = "zohar-notrack";
-
-function trackingDisabled() {
-  if (navigator.webdriver) return true;
-  try {
-    const params = new URLSearchParams(location.search);
-    if (params.has("notrack")) localStorage.setItem(NO_TRACK_KEY, "1");
-    if (params.has("track")) localStorage.removeItem(NO_TRACK_KEY);
-    return localStorage.getItem(NO_TRACK_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 function deviceType() {
   const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -82,7 +69,7 @@ function scrollPercent() {
 }
 
 export function startVisitTracking() {
-  if (!import.meta.env.PROD || trackingDisabled()) return;
+  if (!import.meta.env.PROD || navigator.webdriver || noTrack) return;
 
   const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) =>
     b.toString(16).padStart(2, "0")

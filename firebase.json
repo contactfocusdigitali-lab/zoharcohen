@@ -6,6 +6,13 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      { "source": "/fb", "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=groups", "type": 302 },
+      { "source": "/ig", "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=bio", "type": 302 },
+      { "source": "/wa", "destination": "/?utm_source=whatsapp&utm_medium=social&utm_campaign=friends", "type": 302 },
+      { "source": "/google", "destination": "/?utm_source=google&utm_medium=organic&utm_campaign=business_profile", "type": 302 },
+      { "source": "/midrag", "destination": "/?utm_source=midrag&utm_medium=referral&utm_campaign=profile", "type": 302 }
+    ],
     "rewrites": [
       {
         "source": "**",

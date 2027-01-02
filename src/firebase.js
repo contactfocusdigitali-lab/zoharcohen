@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics, isSupported as isAnalyticsSupported } from "firebase/analytics";
+import { getAnalytics, logEvent, isSupported as isAnalyticsSupported } from "firebase/analytics";
 import {
   getFirestore,
   addDoc,
@@ -11,6 +11,7 @@ import {
 } from "firebase/firestore";
 import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { appCheckSiteKey } from "./appCheckKey.js";
+import { noTrack } from "./noTrack.js";
 
 // Loaded on demand through loadFirebase() in afterLoad.js. Do not import this file
 // directly from a component: that would pull the SDK back into the first download.
@@ -56,6 +57,14 @@ export const createVisit = (id, visit) =>
 export const updateVisit = (id, changes) =>
   updateDoc(doc(db, "visits", id), { ...changes, lastSeenAt: serverTimestamp() });
 
-isAnalyticsSupported()
-  .then((supported) => supported && getAnalytics(app))
-  .catch(() => {});
+const analyticsReady = noTrack
+  ? Promise.resolve(null)
+  : isAnalyticsSupported()
+      .then((supported) => (supported ? getAnalytics(app) : null))
+      .catch(() => null);
+
+// Event names: see siteEvents.js
+export const logSiteEvent = (name) =>
+  analyticsReady.then((analytics) => {
+    if (analytics) logEvent(analytics, name);
+  });

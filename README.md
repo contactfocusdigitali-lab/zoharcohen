@@ -17,6 +17,22 @@ npm run build
 
 React + Vite, מתארח ב-Firebase Hosting.
 
+## מדידה
+
+קישור נפרד לכל ערוץ (מוגדר ב-`firebase.json`), כדי לראות ב-Google Analytics ובהתראות הטלגרם מאיפה הגיעו:
+
+| קישור | איפה שמים אותו |
+|---|---|
+| `zohar-landing-page.web.app/fb` | פוסטים וקבוצות בפייסבוק |
+| `zohar-landing-page.web.app/ig` | הביו באינסטגרם |
+| `zohar-landing-page.web.app/wa` | הודעות וואטסאפ |
+| `zohar-landing-page.web.app/google` | פרופיל העסק בגוגל |
+| `zohar-landing-page.web.app/midrag` | מידרג |
+
+אירועים ב-Google Analytics: `generate_lead` (פנייה מהטופס), `contact_whatsapp`, `contact_phone`, `form_start`, `instagram_click`.
+
+כדי לא לספור את הכניסות שלכם, פתחו פעם אחת בכל מכשיר את האתר עם `?notrack=1`.
+
 ---
 
 ## על הפרויקט

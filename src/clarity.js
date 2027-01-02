@@ -3,11 +3,12 @@
 // script-src free of 'unsafe-inline'. Only runs in production builds, so local
 // development sessions are not recorded.
 import { afterLoad } from "./afterLoad.js";
+import { noTrack } from "./noTrack.js";
 
 const CLARITY_PROJECT_ID = "zrwkk29spe";
 
 export function initClarity() {
-  if (!import.meta.env.PROD || typeof window === "undefined" || window.clarity) return;
+  if (!import.meta.env.PROD || noTrack || typeof window === "undefined" || window.clarity) return;
 
   window.clarity = function (...args) {
     (window.clarity.q = window.clarity.q || []).push(args);
