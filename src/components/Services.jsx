@@ -13,19 +13,19 @@ const services = [
     title: "קיפול כביסה וגיהוץ",
     text: "כביסה נכנסת בערימה, יוצאת מקופלת, מגוהצת ומסודרת בארון. כל שבוע, באותו יום קבוע.",
     badge: "הכי מבוקש",
-    image: { small: laundry640, large: laundry1200, alt: "חולצות ומגבות מקופלות על קרש גיהוץ, לצד מגהץ אדים" },
+    image: { small: laundry640, large: laundry1200, width: 1200, height: 800, alt: "חולצות ומגבות מקופלות על קרש גיהוץ, לצד מגהץ אדים" },
   },
   {
     icon: ClosetIcon,
     title: "סידורי ארונות",
     text: "מארון הילדים ועד ארון ההורים, בונים סדר לפי קטגוריה ועונה שבאמת נשאר ככה.",
-    image: { small: closet640, large: closet1200, alt: "ארון בגדים מסודר עם חולצות תלויות, מגבות מקופלות וסלי קש" },
+    image: { small: closet640, large: closet1200, width: 1200, height: 1002, alt: "ארון בגדים מסודר עם חולצות תלויות, מגבות מקופלות וסלי קש" },
   },
   {
     icon: StorageIcon,
     title: "סידור מחסנים",
     text: "ממיינים, מפנים ומסדרים. כל דבר מקבל מקום, ואפשר שוב להיכנס ולמצוא מה שמחפשים.",
-    image: { small: storage640, large: storage1200, alt: "הדמיה של מחסן ביתי מסודר: מדפי עץ עם קופסאות וסלים מסומנים, סולם ומטאטא" },
+    image: { small: storage640, large: storage1200, width: 1200, height: 900, alt: "הדמיה של מחסן ביתי מסודר: מדפי עץ עם קופסאות וסלים מסומנים, סולם ומטאטא" },
   },
 ];
 
@@ -41,7 +41,9 @@ export default function Services() {
                 <img
                   src={image.small}
                   srcSet={`${image.small} 640w, ${image.large} 1200w`}
-                  sizes={index === 0 ? "(max-width: 900px) 100vw, 640px" : "(max-width: 900px) 100vw, 480px"}
+                  sizes={index === 0 ? "(max-width: 900px) calc(100vw - 3rem), 640px" : "(max-width: 900px) calc(100vw - 3rem), 480px"}
+                  width={image.width}
+                  height={image.height}
                   alt={image.alt}
                   loading="lazy"
                   decoding="async"

@@ -44,6 +44,8 @@ export default function HowItWorks() {
                   src={step.image.small}
                   srcSet={`${step.image.small} 640w, ${step.image.large} 1200w`}
                   sizes="(max-width: 780px) 7rem, 320px"
+                  width="1200"
+                  height="710"
                   alt={step.image.alt}
                   loading="lazy"
                   decoding="async"

@@ -2,6 +2,8 @@
 // Loaded from a module instead of an inline <script>, so the CSP can keep
 // script-src free of 'unsafe-inline'. Only runs in production builds, so local
 // development sessions are not recorded.
+import { afterLoad } from "./afterLoad.js";
+
 const CLARITY_PROJECT_ID = "zrwkk29spe";
 
 export function initClarity() {
@@ -14,5 +16,6 @@ export function initClarity() {
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
-  document.head.appendChild(script);
+  // Calls made before the script arrives wait in window.clarity.q.
+  afterLoad.then(() => document.head.appendChild(script));
 }

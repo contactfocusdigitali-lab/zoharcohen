@@ -54,7 +54,7 @@ export default function ParentStory() {
                 ))}
               </ul>
               <div className="morning-photo">
-                <img src={photo} alt={alt} loading="lazy" decoding="async" />
+                <img src={photo} width="520" height="432" alt={alt} loading="lazy" decoding="async" />
               </div>
             </div>
           ))}

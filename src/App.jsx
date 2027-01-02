@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import ParentStory from "./components/ParentStory.jsx";
@@ -8,8 +9,10 @@ import ContactSection from "./components/ContactSection.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppFab from "./components/WhatsAppFab.jsx";
 import AccessibilityWidget from "./components/AccessibilityWidget.jsx";
-import PrivacyPolicy from "./legal/PrivacyPolicy.jsx";
-import AccessibilityStatement from "./legal/AccessibilityStatement.jsx";
+
+// Separate downloads: most visitors never open the legal pages.
+const PrivacyPolicy = lazy(() => import("./legal/PrivacyPolicy.jsx"));
+const AccessibilityStatement = lazy(() => import("./legal/AccessibilityStatement.jsx"));
 
 const routes = {
   "/privacy": PrivacyPolicy,
@@ -40,7 +43,9 @@ export default function App() {
       </a>
       <Header />
       <main id="main" tabIndex={-1}>
-        <Page />
+        <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+          <Page />
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppFab />

@@ -1,3 +1,18 @@
+/* Self-hosted fonts (SIL Open Font License, texts in public/fonts), Hebrew + Latin only.
+   Cached for a year: bump "-v1" here and in index.html when replacing a file. */
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-v1.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Secular One";
+  src: url("/fonts/secular-one-v1.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --cta: #1d4ed8;
@@ -641,6 +656,7 @@ section {
   --p: 0;
   position: absolute;
   inset: 0;
+  container-type: size; /* 1cqw = 1% of the photo's width, for the divider and the knob */
   touch-action: pan-y;
 }
 .ba-img {
@@ -667,10 +683,10 @@ section {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--p) * 1%);
+  left: 0;
   width: 3px;
   background: #fff;
-  transform: translateX(-50%);
+  transform: translateX(calc(var(--p) * 1cqw - 50%)); /* moving with transform avoids layout work on every frame */
   box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   z-index: 1;
@@ -691,7 +707,7 @@ section {
 .ba-knob {
   position: absolute;
   top: 50%;
-  left: calc(var(--p) * 1%);
+  left: 0;
   width: 64px;
   height: 64px;
   border-radius: 999px;
@@ -701,7 +717,7 @@ section {
   align-items: center;
   justify-content: center;
   box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
-  transform: translate(-50%, -50%);
+  transform: translate(calc(var(--p) * 1cqw - 50%), -50%);
   pointer-events: none;
   z-index: 3;
 }
@@ -773,10 +789,10 @@ section {
   @keyframes ba-hint {
     0%,
     100% {
-      transform: translate(-50%, -50%);
+      transform: translate(calc(var(--p) * 1cqw - 50%), -50%);
     }
     50% {
-      transform: translate(-50%, -50%) scale(1.1);
+      transform: translate(calc(var(--p) * 1cqw - 50%), -50%) scale(1.1);
     }
   }
 }
@@ -1364,6 +1380,7 @@ footer {
 }
 .footer-brand .brand-he {
   font-size: 0.9375rem;
+  color: var(--cta); /* readable contrast at this small size */
 }
 footer .fine {
   font-size: 0.8125rem;
