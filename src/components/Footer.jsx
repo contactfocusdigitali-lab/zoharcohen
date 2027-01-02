@@ -16,7 +16,7 @@ export default function Footer() {
           <a href="/privacy">מדיניות פרטיות</a>
           <a href="/accessibility">הצהרת נגישות</a>
         </nav>
-        <span className="fine">© 2026 זוהר לבית</span>
+        <span className="fine">© 2027 זוהר לבית</span>
       </div>
     </footer>
   );
