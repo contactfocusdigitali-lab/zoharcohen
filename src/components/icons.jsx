@@ -60,14 +60,16 @@ export function ClosetIcon() {
   );
 }
 
-export function CarIcon() {
+export function StorageIcon() {
   return (
     <svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 15c4.5-3.6 25.5-3.6 30 0" strokeDasharray="1 6" />
-      <path d="M8 30V22a3 3 0 0 1 3-3h4l4-7h10l4 7h4a3 3 0 0 1 3 3v8" />
-      <path d="M8 30h32v4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" />
-      <circle cx="15" cy="36" r="2.5" />
-      <circle cx="33" cy="36" r="2.5" />
+      <path d="M8 6v36M40 6v36" />
+      <line x1="8" y1="22" x2="40" y2="22" />
+      <line x1="8" y1="38" x2="40" y2="38" />
+      <rect x="12" y="11" width="11" height="11" rx="1.5" />
+      <rect x="27" y="14" width="9" height="8" rx="1.5" />
+      <rect x="12" y="28" width="24" height="10" rx="1.5" />
+      <line x1="21" y1="32" x2="27" y2="32" />
     </svg>
   );
 }

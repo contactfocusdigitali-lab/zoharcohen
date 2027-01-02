@@ -2,9 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Must match SERVICE_OPTIONS in src/components/ContactForm.jsx.
+    // Must include SERVICE_OPTIONS in src/components/ContactForm.jsx.
+    // The rides option is no longer offered; it stays here so a page that was
+    // already open before the change can still send its form.
     function allowedServices() {
-      return ['קיפול כביסה וגיהוץ', 'סידורי ארונות', 'הסעות לבית הספר ולחוגים', 'עוד לא בטוחים'];
+      return ['קיפול כביסה וגיהוץ', 'סידורי ארונות', 'סידור מחסנים', 'הסעות לבית הספר ולחוגים', 'עוד לא בטוחים'];
     }
 
     function isValidLead(d) {
