@@ -1,8 +1,12 @@
 import { useEffect, useRef } from "react";
-import before960 from "@pictures/web/closet-before-960.webp";
-import before1600 from "@pictures/web/closet-before-1600.webp";
-import after960 from "@pictures/web/closet-after-960.webp";
-import after1600 from "@pictures/web/closet-after-1600.webp";
+
+// Photos live in public/hero with fixed names, so index.html can preload them before
+// any JavaScript runs. They are cached for a year: when replacing a photo, bump the
+// "-v1" here and in index.html. "phone" is the centre 2:3 strip of the same photo,
+// which is all a phone screen shows.
+const PHONE = "(max-aspect-ratio: 2/3)";
+const photo = (name, size) => `/hero/closet-${name}-${size}-v1.webp`;
+const photoSet = (name) => `${photo(name, 960)} 960w, ${photo(name, 1600)} 1600w`;
 
 // Hero: "from mess to order" (zohar-hero-spec.md).
 // Full-bleed before/after photo with a draggable divider. p = % from the LEFT where the
@@ -18,13 +22,16 @@ export default function Hero() {
   const stageRef = useRef(null);
   const rangeRef = useRef(null);
   const knobRef = useRef(null);
+  const afterRef = useRef(null);
   const playRef = useRef(() => {});
 
   useEffect(() => {
     const stage = stageRef.current;
     const range = rangeRef.current;
     const knob = knobRef.current;
+    const after = afterRef.current;
     let raf = 0;
+    let cancelled = false;
 
     function setP(p) {
       stage.style.setProperty("--p", p);
@@ -65,7 +72,9 @@ export default function Hero() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     playRef.current = reduced ? () => setP(REST) : play;
 
+    let touched = false; // already dragged: do not start the reveal over it
     const onInput = () => {
+      touched = true;
       stop();
       setP(Number(range.value));
     };
@@ -75,10 +84,16 @@ export default function Hero() {
       setP(REST);
       knob.classList.add("is-hinting");
     } else {
-      play();
+      // Start the reveal once the tidy photo is ready (or after 4s on a very slow connection).
+      setP(0);
+      const giveUp = new Promise((resolve) => setTimeout(resolve, 4000));
+      Promise.race([after.decode().catch(() => {}), giveUp]).then(() => {
+        if (!cancelled && !touched && !raf) play();
+      });
     }
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
       range.removeEventListener("input", onInput);
     };
@@ -87,23 +102,35 @@ export default function Hero() {
   return (
     <section className="hero-ba" aria-label="לפני ואחרי סידור ארון">
       <div className="ba-stage" ref={stageRef} dir="ltr">
-        <img
-          className="ba-img"
-          src={before1600}
-          srcSet={`${before960} 960w, ${before1600} 1600w`}
-          sizes="100vw"
-          alt="ארון מבולגן לפני הסידור"
-          fetchPriority="high"
-          decoding="async"
-        />
-        <img
-          className="ba-img ba-img-after"
-          src={after1600}
-          srcSet={`${after960} 960w, ${after1600} 1600w`}
-          sizes="100vw"
-          alt="אותו ארון אחרי הסידור"
-          decoding="async"
-        />
+        <picture>
+          <source media={PHONE} srcSet={photo("before", "phone")} />
+          <img
+            className="ba-img"
+            srcSet={photoSet("before")}
+            sizes="100vw"
+            src={photo("before", 1600)}
+            width="1600"
+            height="1200"
+            alt="ארון מבולגן לפני הסידור"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <picture>
+          <source media={PHONE} srcSet={photo("after", "phone")} />
+          <img
+            ref={afterRef}
+            className="ba-img ba-img-after"
+            srcSet={photoSet("after")}
+            sizes="100vw"
+            src={photo("after", 1600)}
+            width="1600"
+            height="1200"
+            alt="אותו ארון אחרי הסידור"
+            fetchPriority="low"
+            decoding="async"
+          />
+        </picture>
         <div className="ba-scrim" aria-hidden="true" />
 
         <div className="ba-sparkles" aria-hidden="true">

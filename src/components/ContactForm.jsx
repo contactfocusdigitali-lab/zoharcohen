@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db, appCheckSiteKey } from "../firebase.js";
+import { loadFirebase } from "../afterLoad.js";
+import { appCheckSiteKey } from "../appCheckKey.js";
 import { BUSINESS } from "../legal/business.js";
 
 const SERVICE_OPTIONS = [
@@ -40,7 +40,8 @@ export default function ContactForm() {
       consentVersion: CONSENT_VERSION,
     };
     try {
-      await addDoc(collection(db, "leads"), { ...lead, createdAt: serverTimestamp() });
+      const { saveLead } = await loadFirebase();
+      await saveLead(lead);
       window.dispatchEvent(new Event("zohar:lead")); // visit tracker: "left details" (no form data)
       setStatus("success");
       setName("");

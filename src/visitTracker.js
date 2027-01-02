@@ -7,10 +7,9 @@
 // (firestore.rules, /visits) allow create/update only; nothing can be read back
 // from the browser.
 //
-// Production only. Open the site once with ?notrack=1 to stop tracking your own
-// browser (?track=1 turns it back on).
-import { doc, setDoc, updateDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "./firebase.js";
+// Production only. Skips your own browsers: see noTrack.js.
+import { afterLoad, loadFirebase } from "./afterLoad.js";
+import { noTrack } from "./noTrack.js";
 
 // Keys must match sectionKeys() in firestore.rules and SECTION_LABELS in Code.gs.
 const SECTIONS = [
@@ -25,19 +24,6 @@ const SECTIONS = [
 const SECTION_ORDER = ["none", ...SECTIONS.map(([key]) => key)];
 const HEARTBEAT_SECONDS = 15;
 const MAX_SECONDS = 4 * 60 * 60; // must match firestore.rules
-const NO_TRACK_KEY = "zohar-notrack";
-
-function trackingDisabled() {
-  if (navigator.webdriver) return true;
-  try {
-    const params = new URLSearchParams(location.search);
-    if (params.has("notrack")) localStorage.setItem(NO_TRACK_KEY, "1");
-    if (params.has("track")) localStorage.removeItem(NO_TRACK_KEY);
-    return localStorage.getItem(NO_TRACK_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 function deviceType() {
   const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -83,20 +69,21 @@ function scrollPercent() {
 }
 
 export function startVisitTracking() {
-  if (!import.meta.env.PROD || trackingDisabled()) return;
+  if (!import.meta.env.PROD || navigator.webdriver || noTrack) return;
 
   const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) =>
     b.toString(16).padStart(2, "0")
   ).join("");
-  const ref = doc(db, "visits", id);
   const state = {
     durationSec: 0,
-    maxScroll: scrollPercent(),
+    maxScroll: 0, // measured from the first second on: an empty, not yet drawn page counts as 100%
     furthest: currentSection() || "none",
     last: currentSection() || "none",
     dwell: {},
     actions: [],
   };
+  let firebase = null; // set once the SDK is loaded
+  let creating = false;
   let created = false;
   let lastSent = "";
 
@@ -108,7 +95,7 @@ export function startVisitTracking() {
     const snapshot = JSON.stringify(state);
     if (snapshot === lastSent) return;
     lastSent = snapshot;
-    updateDoc(ref, { ...JSON.parse(snapshot), lastSeenAt: serverTimestamp() }).catch(() => {});
+    firebase.updateVisit(id, JSON.parse(snapshot)).catch(() => {});
   }
 
   function addAction(action, sendNow) {
@@ -117,21 +104,28 @@ export function startVisitTracking() {
     if (sendNow) flush();
   }
 
-  setDoc(ref, {
+  const visitor = {
     v: 1,
-    startedAt: serverTimestamp(),
-    lastSeenAt: serverTimestamp(),
     device: deviceType(),
     source: trafficSource(),
     page: (location.pathname || "/").slice(0, 60),
-    ...state,
-  })
-    .then(() => {
+  };
+
+  // The record is created once the page is idle, or right away if the visitor is
+  // already leaving. What happened until then is counted in `state`.
+  async function create() {
+    if (creating) return;
+    creating = true;
+    try {
+      firebase = await loadFirebase();
+      await firebase.createVisit(id, { ...visitor, ...structuredClone(state) });
       created = true;
-      lastSent = "";
       flush();
-    })
-    .catch(() => {});
+    } catch {
+      // tracking is best effort
+    }
+  }
+  afterLoad.then(create);
 
   window.setInterval(() => {
     if (document.visibilityState !== "visible" || state.durationSec >= MAX_SECONDS) return;
@@ -149,7 +143,9 @@ export function startVisitTracking() {
   }, 1000);
 
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") flush();
+    if (document.visibilityState !== "hidden") return;
+    create();
+    flush();
   });
   window.addEventListener("pagehide", flush);
 

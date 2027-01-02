@@ -1,7 +1,7 @@
 import LegalLayout from "./LegalLayout.jsx";
 import ContactDetails from "./ContactDetails.jsx";
 import { BUSINESS } from "./business.js";
-import { appCheckSiteKey } from "../firebase.js";
+import { appCheckSiteKey } from "../appCheckKey.js";
 
 export default function PrivacyPolicy() {
   return (
