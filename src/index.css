@@ -102,7 +102,7 @@ header.site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   transition: background 0.25s ease, border-color 0.25s ease;
@@ -1363,8 +1363,9 @@ footer {
   border-top: 1px solid var(--border);
   padding: 2.5rem 0;
 }
-/* phones: room below the links for the floating WhatsApp / accessibility buttons */
-@media (max-width: 780px) {
+/* room below the links for the floating WhatsApp / accessibility buttons, on any screen
+   too narrow to have empty margins beside the page */
+@media (max-width: 1340px) {
   footer {
     padding-bottom: 6.5rem;
   }

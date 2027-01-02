@@ -6,7 +6,8 @@ export default function Header() {
   const [overHero, setOverHero] = useState(false);
 
   // On the home page the header floats transparently over the full-screen hero photo,
-  // and turns back to the regular light header once the visitor scrolls past the hero.
+  // and turns into the regular light header as soon as the visitor starts to scroll,
+  // so the hero text never runs through the logo.
   useEffect(() => {
     const header = headerRef.current;
     const hero = document.querySelector(".hero-ba");
@@ -15,7 +16,7 @@ export default function Header() {
     syncHeight();
     if (!hero) return undefined;
 
-    const update = () => setOverHero(window.scrollY < hero.offsetHeight - header.offsetHeight - 8);
+    const update = () => setOverHero(window.scrollY < 24);
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", syncHeight);
