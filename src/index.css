@@ -1363,6 +1363,12 @@ footer {
   border-top: 1px solid var(--border);
   padding: 2.5rem 0;
 }
+/* phones: room below the links for the floating WhatsApp / accessibility buttons */
+@media (max-width: 780px) {
+  footer {
+    padding-bottom: 6.5rem;
+  }
+}
 .footer-row {
   display: flex;
   justify-content: space-between;
@@ -1423,6 +1429,25 @@ a.footer-brand {
 .form-note a {
   color: var(--cta);
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem; /* comfortable tap target */
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cta);
+  text-decoration: none;
+}
+.footer-social svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.footer-social:hover {
+  color: var(--cta-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

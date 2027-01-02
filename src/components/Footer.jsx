@@ -1,4 +1,5 @@
-import { HouseMark } from "./icons.jsx";
+import { HouseMark, InstagramIcon } from "./icons.jsx";
+import { BUSINESS } from "../legal/business.js";
 
 export default function Footer() {
   return (
@@ -12,6 +13,16 @@ export default function Footer() {
           </span>
         </a>
         <span className="fine">קצת אור, קצת סדר, קצת שקט לבית שלכם.</span>
+        <a
+          className="footer-social"
+          href={BUSINESS.instagramHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="אינסטגרם של זוהר לבית (נפתח בחלון חדש)"
+        >
+          <InstagramIcon />
+          אינסטגרם
+        </a>
         <nav className="footer-links" aria-label="מידע משפטי">
           <a href="/privacy">מדיניות פרטיות</a>
           <a href="/accessibility">הצהרת נגישות</a>
