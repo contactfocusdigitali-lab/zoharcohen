@@ -1,11 +1,11 @@
-import { IronIcon, ClosetIcon, CarIcon } from "./icons.jsx";
+import { IronIcon, ClosetIcon, StorageIcon } from "./icons.jsx";
 import Reveal from "./Reveal.jsx";
 import laundry640 from "@pictures/web/laundry-640.webp";
 import laundry1200 from "@pictures/web/laundry-1200.webp";
 import closet640 from "@pictures/web/closet-640.webp";
 import closet1200 from "@pictures/web/closet-1200.webp";
-import rides640 from "@pictures/web/rides-640.webp";
-import rides1200 from "@pictures/web/rides-1200.webp";
+import storage640 from "@pictures/web/storage-640.webp";
+import storage1200 from "@pictures/web/storage-1200.webp";
 
 const services = [
   {
@@ -22,10 +22,10 @@ const services = [
     image: { small: closet640, large: closet1200, alt: "ארון בגדים מסודר עם חולצות תלויות, מגבות מקופלות וסלי קש" },
   },
   {
-    icon: CarIcon,
-    title: "הסעות לבית הספר ולחוגים",
-    text: "איסוף והחזרה מבית הספר וחוגים, בזמן, עם אותו מלווה קבוע שהילדים כבר מכירים.",
-    image: { small: rides640, large: rides1200, alt: "ילדים חגורים ומחייכים בהסעה לחוגים" },
+    icon: StorageIcon,
+    title: "סידור מחסנים",
+    text: "ממיינים, מפנים ומסדרים. כל דבר מקבל מקום, ואפשר שוב להיכנס ולמצוא מה שמחפשים.",
+    image: { small: storage640, large: storage1200, alt: "הדמיה של מחסן ביתי מסודר: מדפי עץ עם קופסאות וסלים מסומנים, סולם ומטאטא" },
   },
 ];
 

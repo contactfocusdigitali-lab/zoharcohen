@@ -1,4 +1,4 @@
-import { ClockIcon, CarIcon, StressIcon, CheckIcon, SmileIcon, HeartIcon } from "./icons.jsx";
+import { ClosetIcon, MessyPileIcon, StressIcon, CheckIcon, SmileIcon, HeartIcon } from "./icons.jsx";
 import Reveal from "./Reveal.jsx";
 import withPhoto from "@pictures/web/morning-with.webp";
 import withoutPhoto from "@pictures/web/morning-without.webp";
@@ -10,7 +10,7 @@ const panels = [
     photo: withPhoto,
     alt: "תיק בית ספר ארוז, בקבוק מים ופתק עם לב וסמיילי",
     items: [
-      { icon: CheckIcon, text: "הסעות לחוגים בזמן ובקלות" },
+      { icon: CheckIcon, text: "בגדים מקופלים וכל דבר במקום" },
       { icon: SmileIcon, text: "שקט נפשי ובוקר רגוע" },
       { icon: HeartIcon, text: "יותר זמן בשביל מה שחשוב" },
     ],
@@ -21,8 +21,8 @@ const panels = [
     photo: withoutPhoto,
     alt: "שעון מעורר על שולחן ליד ערימת כביסה ותיק",
     items: [
-      { icon: ClockIcon, text: "ריצה בין חוג לחוג" },
-      { icon: CarIcon, text: "התעסקות בהסעות" },
+      { icon: ClosetIcon, text: "חיפוש חולצה מתחת לערימה" },
+      { icon: MessyPileIcon, text: "כביסה שמחכה לקיפול" },
       { icon: StressIcon, text: "לחץ ודאגה" },
     ],
   },

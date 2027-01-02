@@ -19,7 +19,6 @@ const SECTIONS = [
   ["morning", ".morning"],
   ["services", "#services"],
   ["how", "#how"],
-  ["trust", ".trust-band"],
   ["reviews", "#reviews"],
   ["footer", "footer"],
 ];

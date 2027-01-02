@@ -6,7 +6,7 @@ import { BUSINESS } from "../legal/business.js";
 const SERVICE_OPTIONS = [
   "קיפול כביסה וגיהוץ",
   "סידורי ארונות",
-  "הסעות לבית הספר ולחוגים",
+  "סידור מחסנים",
   "עוד לא בטוחים",
 ];
 
